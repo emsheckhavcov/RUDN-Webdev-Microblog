@@ -47,7 +47,7 @@ export async function list(filters: PostFilters): Promise<Post[]> {
   if (filters.q) {
     predicates.push(filters.q.includes("\u0000")
       ? "FALSE"
-      : `strpos(lower(p.title), lower(${bind(filters.q)}::text)) > 0`);
+      : `strpos(lower(p.title COLLATE "und-x-icu"), lower(${bind(filters.q)}::text COLLATE "und-x-icu")) > 0`);
   }
 
   const where = predicates.length ? "WHERE " + predicates.join(" AND ") : "";
