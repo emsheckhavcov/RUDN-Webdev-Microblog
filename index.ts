@@ -1,10 +1,12 @@
 import express from "express";
 import { handleError, notFound } from "./middleware/httpErrors.ts";
+import { postsRouter } from "./routes/posts.routes.ts";
 import { usersRouter } from "./routes/users.routes.ts";
 
 const app = express();
 app.disable("x-powered-by");
 app.use("/users", usersRouter);
+app.use("/posts", postsRouter);
 app.use(notFound);
 app.use(handleError);
 
